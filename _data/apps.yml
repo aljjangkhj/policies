@@ -3,3 +3,6 @@
 - slug: dog-breed-encyclopedia
   name: 견종백과
   docs: [privacy, terms]
+- slug: zeronet
+  name: Zero-Net (제로-넷)
+  docs: [privacy]
