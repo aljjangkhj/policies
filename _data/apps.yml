@@ -3,3 +3,15 @@
 - slug: dog-breed-encyclopedia
   name: 견종백과
   docs: [privacy, terms]
+- slug: zeronet
+  name: Zero-Net (제로-넷)
+  docs: [privacy, terms]
+- slug: teledger
+  name: 테계부
+  docs: [privacy]
+- slug: mulchinjadeul
+  name: 물친자들
+  docs: [privacy]
+- slug: delivery-ledger
+  name: 라이더 가계부
+  docs: [privacy, terms, account-deletion]
