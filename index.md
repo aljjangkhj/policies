@@ -4,9 +4,11 @@ title: 정책 모음
 
 # 정책 모음
 
-앱별 이용약관과 개인정보처리방침입니다.
+앱별 개인정보처리방침과 이용약관입니다.
 
-## 견종백과
-
-- [개인정보처리방침](./dog-breed-encyclopedia/privacy/)
-- [이용약관](./dog-breed-encyclopedia/terms/)
+{% for app in site.data.apps %}
+## {{ app.name }}
+{% for d in app.docs %}
+- [{{ site.data.doc_names[d] }}]({{ app.slug }}/{{ d }}/)
+{%- endfor %}
+{% endfor %}

@@ -3,8 +3,15 @@
 앱 이용약관·개인정보처리방침을 모아 GitHub Pages로 공개하는 저장소입니다.
 
 - 사이트: https://aljjangkhj.github.io/policies/
-- 앱 하나당 폴더 하나: `<앱>/privacy.md`, `<앱>/terms.md`
-- 새 앱을 추가하면 `index.md` 목록에도 넣습니다.
+- 앱 하나당 폴더 하나: `<slug>/index.md`, `privacy.md`, `terms.md`
+- 앱 목록은 `_data/apps.yml` 한 곳에서 관리합니다. 첫 화면 목록은 여기서 자동으로 만들어집니다.
+- 새 앱 추가 방법: `_template/README.md`
+
+## 주소 규칙
+
+`https://aljjangkhj.github.io/policies/<slug>/privacy/`, `https://aljjangkhj.github.io/policies/<slug>/terms/`
+
+slug는 한 번 정하면 바꾸지 않습니다. 스토어와 앱에 등록된 주소가 깨집니다.
 
 ## 원본과 맞추기
 
