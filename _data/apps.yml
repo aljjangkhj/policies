@@ -14,4 +14,4 @@
   docs: [privacy]
 - slug: delivery-ledger
   name: 라이더 가계부
-  docs: [privacy, account-deletion]
+  docs: [privacy, terms, account-deletion]
