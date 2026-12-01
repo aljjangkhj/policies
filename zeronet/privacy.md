@@ -5,7 +5,7 @@ permalink: /zeronet/privacy/
 
 # Zero-Net (제로-넷) 개인정보처리방침 / Privacy Policy
 
-시행일 / Effective date: 2026-11-14
+시행일 / Effective date: 2026-12-01
 문의 / Contact: kimpresent54@gmail.com
 
 [한국어](#ko) · [English](#en)
@@ -33,11 +33,11 @@ Zero-Net(이하 "앱")은 인터넷이 끊긴 재난·비상 상황에서도 휴
 
 ### 3. 인터넷에 연결될 때
 - **비상 데이터 팩 다운로드**: 사용자가 다운로드를 누르면 GitHub(raw.githubusercontent.com)에서 대피소 등 공개 데이터를 받아요. 이때 GitHub이 접속 기록(IP 주소 등)을 처리할 수 있으며 [GitHub 개인정보처리방침](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement)이 적용돼요. 개발자에게는 아무 정보도 전달되지 않아요.
-- **광고(Google AdMob)**: 데이터 팩을 받을 때 사용자가 고르면 보상형 광고가 나와요. Google은 광고 제공·측정·부정 방지를 위해 광고 ID, IP 주소, 기기 정보 등을 수집할 수 있어요. 자세한 내용은 [Google이 파트너 사이트·앱의 정보를 사용하는 방법](https://policies.google.com/technologies/partner-sites)을 확인하세요. 유럽경제지역·영국·스위스 사용자에게는 광고 전에 동의 창이 나와요. 휴대폰 설정에서 광고 ID를 재설정하거나 삭제(맞춤 광고 끄기)할 수 있어요.
+- **광고(Google AdMob)**: 데이터 팩을 받을 때, 그리고 앱 정보 화면에서 사용자가 '광고 보고 응원하기'를 누를 때 보상형 광고가 나와요. Google은 광고 제공·측정·부정 방지를 위해 광고 ID, IP 주소, 기기 정보 등을 수집할 수 있어요. 자세한 내용은 [Google이 파트너 사이트·앱의 정보를 사용하는 방법](https://policies.google.com/technologies/partner-sites)을 확인하세요. 유럽경제지역·영국·스위스 사용자에게는 광고 전에 동의 창이 나와요. 휴대폰 설정에서 광고 ID를 재설정하거나 삭제(맞춤 광고 끄기)할 수 있어요.
 - **제휴 링크(아마존 어소시에이트)**: 생존 배낭 화면의 '둘러보기'를 누르면 외부 브라우저에서 아마존 사이트가 열리고, 그 이후에는 아마존의 개인정보처리방침이 적용돼요. 앱은 구매 정보를 받지 않아요.
 
 - **개발자 응원하기(인앱 결제)**: 앱 정보 화면에서 사용자가 응원 상품을 고르면 Apple App Store 또는 Google Play가 결제를 처리해요. 결제 수단·카드 정보는 각 스토어가 관리하고 개발자에게 전달되지 않으며, 앱은 결제가 완료됐는지만 확인해요. 응원해도 앱 기능은 똑같아요.
-- **광고 지역**: 데이터 팩 광고는 대한민국에서만 보여요(위치는 기기 안에서만 판단하고 서버로 보내지 않아요).
+- **광고 지역**: 데이터 팩 광고는 대한민국에서만 보여요(위치는 기기 안에서만 판단하고 서버로 보내지 않아요). '광고 보고 응원하기' 광고는 모든 나라에서, 사용자가 버튼을 누를 때만 나와요.
 - **오류 기록·이용 통계(Google Firebase Crashlytics·Analytics)**: 앱 오류를 고치고 기능을 개선하려고 써요.
   - 수집 항목: 앱이 비정상 종료되거나 오류가 날 때의 오류 내용(기기 모델, OS·앱 버전, 오류가 난 코드 위치), 앱 이용 기록(앱 실행·첫 실행, 본 화면(탭), 이용 시간 같은 기본 이벤트), 앱 설치마다 만들어지는 식별자(앱 인스턴스 ID, Crashlytics 설치 ID), 대략적인 지역(IP 주소로 추정, IP 주소 자체는 보관하지 않음). 안드로이드에서는 휴대폰 설정에 따라 광고 ID가 함께 수집될 수 있어요.
   - 보내지 않는 것: 이름·연락처, GPS 위치, ICE 카드, 체크리스트·거점, 메쉬 대화 내용.
@@ -87,11 +87,11 @@ The following stays in the app's private storage on your phone and is never sent
 
 ### 3. When you are online
 - **Emergency data packs**: when you tap Download, public data (shelters, etc.) is downloaded from GitHub (raw.githubusercontent.com). GitHub may process access logs such as your IP address under the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement). Nothing is sent to the developer.
-- **Ads (Google AdMob)**: when downloading a data pack, a rewarded ad is shown if you choose to watch it. Google may collect the advertising ID, IP address and device information to serve and measure ads and prevent fraud. See [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites). Users in the EEA, UK and Switzerland see a consent form before ads. You can reset or delete your advertising ID (opt out of personalised ads) in your phone settings.
+- **Ads (Google AdMob)**: a rewarded ad is shown when you download a data pack, and when you tap "Watch an ad to support" on the About screen. Google may collect the advertising ID, IP address and device information to serve and measure ads and prevent fraud. See [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites). Users in the EEA, UK and Switzerland see a consent form before ads. You can reset or delete your advertising ID (opt out of personalised ads) in your phone settings.
 - **Affiliate links (Amazon Associates)**: tapping "Browse" on the bag screen opens Amazon in your browser, where Amazon's privacy notice applies. The app does not receive any purchase information.
 
 - **Supporting the developer (in-app purchase)**: if you choose a support item on the About screen, the payment is processed by the Apple App Store or Google Play. Payment methods and card details are handled by the store and are never shared with the developer; the app only checks whether the purchase was completed. All features stay the same whether or not you support.
-- **Ad regions**: data pack ads are shown only in the Republic of Korea (this is decided on the device; your location is not sent to any server).
+- **Ad regions**: data pack ads are shown only in the Republic of Korea (this is decided on the device; your location is not sent to any server). The "Watch an ad to support" ad is available in all countries and is shown only when you tap the button.
 - **Crash reports and usage statistics (Google Firebase Crashlytics and Analytics)**: used to fix errors and improve the app.
   - Data collected: crash and error details (device model, OS and app version, where in the code the error happened), app usage events (app opens, first open, screens (tabs) viewed, engagement time), per-install identifiers (app instance ID, Crashlytics installation ID), and approximate region (derived from the IP address; the IP address itself is not stored). On Android, the advertising ID may also be collected depending on your phone settings.
   - Not sent: your name or contacts, GPS location, ICE card, checklists or waypoints, or mesh messages.
