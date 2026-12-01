@@ -20,5 +20,6 @@ slug는 한 번 정하면 바꾸지 않습니다. 스토어와 앱에 등록된 
 | 견종백과 | `aljjangkhj/dog-breed-encyclopedia` 의 `assets/legal/privacy.md`, `terms.md` |
 | Zero-Net | 이 저장소(`zeronet/`)가 원본. 앱은 웹 주소만 연다 |
 | 테계부 | `aljjangkhj/teledger` 의 `docs/legal/privacy.html` |
+| 물친자들 | `aljjangkhj/mulchinjadeul` 의 `assets/legal/privacy.txt`(공개용 HTML `docs/legal/privacy.html`도 같은 내용) |
 
 앱 안의 문서를 고치면 이 저장소도 같이 고칩니다. 앱과 웹의 내용이 다르면 안 됩니다.
