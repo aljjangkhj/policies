@@ -12,3 +12,6 @@
 - slug: mulchinjadeul
   name: 물친자들
   docs: [privacy]
+- slug: delivery-ledger
+  name: 라이더 가계부
+  docs: [privacy, account-deletion]
