@@ -6,3 +6,6 @@
 - slug: zeronet
   name: Zero-Net (제로-넷)
   docs: [privacy, terms]
+- slug: teledger
+  name: 테계부
+  docs: [privacy]
