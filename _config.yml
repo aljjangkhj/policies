@@ -1,0 +1,6 @@
+title: 정책 모음
+description: 앱 이용약관과 개인정보처리방침
+lang: ko
+theme: jekyll-theme-primer
+exclude:
+  - README.md
