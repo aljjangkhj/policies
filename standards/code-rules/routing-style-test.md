@@ -20,10 +20,11 @@
 
 ## 11. 스타일·공통 위젯
 
-- 색은 테마 토큰으로만 가져와요(예: `AppColors.of(context)`의 `background`, `foreground`, `muted`, `border`, `subtle`). 화면에서 `Color(...)`·`Colors.xxx`를 직접 쓰지 않아요. 어떤 색을 쓸지(흑백만 등)는 앱마다 정해 앱 레파짓에 적어요.
-- 글자·간격은 `lib/theme/`의 토큰을 써요. 그림자·색조(elevation, surfaceTint) 없이 얇은 회색 테두리로 나눠요.
+- 색은 테마 토큰으로만 가져와요(예: `AppColors.of(context)`의 `background`, `foreground`, `muted`, `border`, `subtle`). 화면에서 `Color(...)`·`Colors.xxx`를 직접 쓰지 않아요. 
+- 글자·간격은 `lib/theme/`의 토큰을 써요.
+- **디자인(색·글꼴·그림자·테두리·모양)은 공통 규칙이 아니에요.** 앱마다 정해 앱 레파짓(CLAUDE.md·`lib/theme/`)에 둬요. 여기는 "토큰으로만 쓴다"는 코드 방식만 정해요.
 - 여러 곳에서 같은 `TextStyle`/`BoxDecoration`을 쓰면 `theme/common_styles.dart`에 한 번만 만들어 둬요. 색이 테마를 따라야 하면 `muted12Text(context)`처럼 context를 받는 함수로 둬요.
-- `ListTile`처럼 눌림 효과가 있는 위젯을 색 있는 `Container`로 감싸면 효과가 가려져서 오류가 나요. 테두리 카드가 필요하면 `Card`(테마에 회색 테두리)를 써요.
+- `ListTile`처럼 눌림 효과가 있는 위젯을 색 있는 `Container`로 감싸면 효과가 가려져서 오류가 나요. 카드 모양이 필요하면 `Card`(모양은 테마에서)를 써요.
 - 두 곳 이상에서 같은 모양의 위젯은 `lib/widgets/common/`으로 빼요(확인 팝업, 안내 팝업, 토스트, 카드, 지연 로딩 표시 등). 뺄 때는 화면이 1px도 안 바뀌게 기존 값을 그대로 옮겨요.
 - 바텀시트나 하단에 붙는 화면은 아래 여백에 `bottomSystemInset(context)`(= `MediaQuery.viewPaddingOf(context).bottom`)를 더해요. 안드로이드 하단 버튼과 iOS 홈 표시줄에 가려지지 않게요. ([../features/bottom-safe-area.md](../features/bottom-safe-area.md))
 

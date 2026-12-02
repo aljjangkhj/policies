@@ -25,7 +25,7 @@
 - 서버 응답은 바로 `lib/models/` 모델로 바꿔요(모델에 freezed 금지, 기본값 필수).
 - 사용자에게 보이는 문자열·테이블·RPC·경로·상수는 전부 `lib/constants.dart`의 `kXxx`. 위젯에 한글 직접 금지.
 - 화면 이동은 go_router(`context.push(AppRoutes.xxx())`). `Navigator.push`·`MaterialPageRoute` 금지. 주소만으로 화면이 열려야 해요. 새 페이지는 `appRoutes`와 `test/app_routes_test.dart`에 추가.
-- 색은 `AppColors.of(context)` 같은 테마 토큰으로만(`Color(...)`·`Colors.xxx` 직접 금지). 그림자·색조 없이 회색 테두리. 공통 모양은 `lib/widgets/common/`.
+- 색·글자·간격은 테마 토큰으로만(`Color(...)`·`Colors.xxx` 직접 금지). 디자인(색·글꼴·모양)은 앱마다 달라 앱 레파짓에서 정해요. 공통 모양은 `lib/widgets/common/`.
 - 테스트: 규칙 함수·모델 `fromJson`·라우트 주소·주요 위젯. 위젯 테스트는 밝은·다크 테마 둘 다.
 
 ## 2. 문서 안내 (필요할 때만 읽기)
@@ -42,5 +42,5 @@
 ## 3. 앱 레파짓에 두는 법
 
 - 앱 레파짓의 `AGENTS.md`(Claude 말고 Cursor·Codex·Copilot도 읽음)에는 위 0·1절만 짧게 두거나 이 폴더를 가리키는 줄만 두고, `CLAUDE.md`에는 `@AGENTS.md`를 적어요.
-- 앱마다 다른 것(색 정책, 테이블 접두어, 출시 절차)은 앱 레파짓에만 적어요.
+- 앱마다 다른 것(디자인: 색·글꼴·모양·간격, 테이블 접두어, 출시 절차)은 앱 레파짓에만 적어요.
 - 공통 규칙을 바꿀 일이 생기면 앱 레파짓이 아니라 여기(`aljjangkhj/policies`의 `standards/code-rules/`)를 고쳐요.
