@@ -1,23 +1,24 @@
 # 인앱 리뷰
 
-패키지 `in_app_review`.
+물친자들에서 만들고 라이더 가계부가 옮겨 쓴 방식(`lib/review/`, `in_app_review`).
 
-## 언제 띄우나
+## 조건 (기본값, 상수는 `constants.dart`)
 
-사용자가 **목적을 이룬 직후**(기록 저장 완료, 검색 결과 확인 등)에만 요청합니다. 앱 시작 직후, 에러 직후에는 띄우지 않습니다.
+| 조건 | 기본 | 상수 |
+|---|---|---|
+| 핵심 행동을 한 **서로 다른 날** 수(또는 행동 횟수) | 3 | `kAppReviewMinRecordDays` / `kAppReviewMinActionCount` |
+| 첫 실행 뒤 지난 날 | 5일 | `kAppReviewMinDaysSinceFirstLaunch` |
+| 지난 요청 뒤 | 30일 | `kAppReviewCooldown` |
+| 최대 횟수 | 없음(OS 할당량에 맡김, iOS 1년 3번) | `kAppReviewMaxShowCount = null` |
 
-기본 조건(앱별로 조정 가능, 조정하면 앱 `CLAUDE.md`에 적기):
-- 설치 후 3일 이상 지남
-- 핵심 행동 5회 이상
-- 마지막 요청 후 90일 이상 지남
+- 판단은 `appReviewDecisionOf(...)`(순수 함수, `app_review_rules.dart`)에서 하고 테스트합니다. 상태는 기기 저장(`app_review.*`).
+- **언제**: 사용자가 목적을 이룬 직후(예: 저장하고 메인으로 돌아온 0.8초 뒤, `kAppReviewPromptDelay`). 연속 입력 중·수정 중·앱 시작 직후·에러 직후에는 띄우지 않습니다.
 
-## 규칙
+## 금지
 
-- `InAppReview.instance.requestReview()`만 씁니다. "별 5개 주세요" 같은 유도 문구, 별점 먼저 묻고 고득점만 스토어로 보내는 방식은 금지(스토어 정책 위반).
-- OS가 실제로 창을 띄울지는 보장되지 않습니다(iOS는 1년 3회 제한). 결과에 의존하는 로직을 만들지 않습니다.
-- 설정 화면의 "리뷰 남기기" 메뉴는 `openStoreListing(appStoreId: ...)`로 스토어를 직접 엽니다.
+- 직접 만든 별점 창, "별 5개 주세요" 문구, 만족도로 나눠 고득점만 스토어로 보내기(스토어 정책 위반).
+- OS가 창을 실제로 띄웠는지에 기대는 로직.
 
-```dart
-final review = InAppReview.instance;
-if (await review.isAvailable()) await review.requestReview();
-```
+## 설정 메뉴
+
+설정 "도움·정책"의 "앱 평가하기"(`kAppReviewSettingsLabel`)는 스토어 페이지를 직접 엽니다. iOS는 App Store ID(`kIosAppStoreId`)가 필요합니다.

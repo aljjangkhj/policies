@@ -5,7 +5,7 @@
 
 - 원본 주소: https://github.com/aljjangkhj/policies/tree/main/standards
 - 원문(raw): `https://raw.githubusercontent.com/aljjangkhj/policies/main/standards/<파일>`
-- 앱 레파짓에 붙일 `CLAUDE.md` 내용: [`app-snippet/CLAUDE.md`](app-snippet/CLAUDE.md)
+- 앱 레파짓 `CLAUDE.md` 뼈대: [`app-snippet/CLAUDE.md`](app-snippet/CLAUDE.md) (6KB 이하 규칙: [`claude-md.md`](claude-md.md))
 
 ## 우선순위
 
@@ -41,16 +41,15 @@
 | 12 | 인터넷 끊김 시 상단 경고 띠 | [features/connectivity-banner.md](features/connectivity-banner.md) | 필수 |
 | 13 | 이용약관·개인정보처리방침은 이 레파짓에 | [features/legal-docs.md](features/legal-docs.md) | 필수 |
 
-## 원격 설정 (공지·강제 업데이트·문의 주소)
+## 원격 설정 (공지·강제 업데이트)
 
-공지 팝업, 강제 업데이트 기준 버전, 오픈채팅 주소는 앱에 박지 않고
-이 레파짓의 `app-config/<slug>.json`에 둡니다. GitHub Pages로 공개되어 앱이 읽습니다.
+공지 팝업과 강제 업데이트 기준 버전은 앱마다 Supabase `<접두어>_app_flags` 테이블에서 켜고 끕니다(대시보드에서만, 앱 업데이트 없이). 형식: [features/notice-popup.md](features/notice-popup.md).
 
-- 주소: `https://aljjangkhj.github.io/policies/app-config/<slug>.json`
-- 형식: [features/notice-popup.md](features/notice-popup.md#원격-설정-json)
-- 고치고 푸시하면 1~2분 뒤 반영. 앱 업데이트 없이 공지·강제 업데이트를 걸 수 있습니다.
+## CLAUDE.md 구조
+
+- [claude-md.md](claude-md.md) — 앱 레파짓의 `CLAUDE.md`를 짧은 요약본(6KB 이하) + `docs/claude/` 원문으로 나누는 규칙과 재구성 프롬프트
 
 ## 이 폴더를 고칠 때
 
 - 규칙을 바꾸면 이 README의 표와 해당 문서를 같이 고칩니다.
-- 이미 출시된 앱에 영향이 있는 변경(예: JSON 형식 변경)은 필드를 지우지 말고 추가만 합니다.
+- 기능 문서는 실제 앱(물친자들·라이더 가계부) 구현을 기준으로 씁니다. 앱에서 더 나은 방식이 생기면 여기도 고칩니다.

@@ -6,7 +6,6 @@
 - 앱 하나당 폴더 하나: `<slug>/index.md`, `privacy.md`, `terms.md`
 - 앱 목록은 `_data/apps.yml` 한 곳에서 관리합니다. 첫 화면 목록은 여기서 자동으로 만들어집니다.
 - 새 앱 추가 방법: `_template/README.md`
-- 앱 원격 설정(공지 팝업·강제 업데이트·문의 주소): `app-config/<slug>.json`
 - **모든 앱 레파짓의 공통 코드 규칙·공통 기능: [`standards/`](standards/README.md)**
 
 ## 주소 규칙

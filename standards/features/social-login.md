@@ -8,7 +8,7 @@
   - 카카오: 노란 배경(#FEE500), 검은 말풍선 심볼, 문구 "카카오 로그인"(카카오 로그인 디자인 가이드)
   - 구글: 흰 배경 + 컬러 "G" 로고, "Google로 계속하기"(Google 브랜드 가이드)
   - 애플: 검정(또는 흰) 배경 + 사과 로고, "Apple로 계속하기". `sign_in_with_apple`의 `SignInWithAppleButton` 사용 권장
-- 로고 파일은 `assets/images/login/`에 SVG(또는 고해상도 PNG)로 둡니다.
+- 로고는 라이더 가계부처럼 공식 모양을 그대로 그린 `SocialLogoWidget`(`lib/auth/widgets/social_logo_widget.dart`, 벡터 경로)으로 그리거나 공식 SVG(`flutter_svg`)를 씁니다. 버튼은 `LoginButtonWidget`, 동의 문구는 `LoginAgreementWidget`.
 - 버튼 높이·모서리·너비를 셋 다 같게. 높이 52 이상, 좌우 꽉 채움.
 
 ## "2.5초 로그인" 강조
@@ -19,8 +19,9 @@
 
 ## 구현
 
-- 패키지: `kakao_flutter_sdk_user`, `google_sign_in`, `sign_in_with_apple`. 백엔드(Firebase Auth / Supabase Auth 등)는 앱별.
-- 카카오톡 앱이 있으면 카카오톡으로, 없으면 카카오계정(웹)으로 로그인.
+- 패키지: `kakao_flutter_sdk_user`, `google_sign_in`, `sign_in_with_apple`, `crypto`(애플 nonce).
+- 카카오톡 앱이 있으면 카카오톡으로, 없거나 `NotSupportError`면 카카오계정(웹)으로 로그인. 애플 nonce, `detectSessionInUri: false` 등은 [../code-rules/pitfalls.md](../code-rules/pitfalls.md#로그인).
+- 백엔드는 Supabase `signInWithIdToken`(SDK로 받은 id 토큰). 공통 코드는 `lib/auth/social_auth.dart`.
 - 로그인 중에는 버튼을 막고 로딩 표시. 사용자가 취소하면 에러 메시지 없이 조용히 원래대로.
 - 로그인 화면 하단에 "로그인하면 [이용약관](…)과 [개인정보처리방침](…)에 동의하게 됩니다" + 링크([legal-docs.md](legal-docs.md)).
 - 로그인이 있는 앱은 **계정 삭제** 기능과 `account-deletion` 안내 페이지가 필수입니다(스토어 정책).

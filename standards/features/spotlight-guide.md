@@ -1,12 +1,23 @@
-# 앱 소개(가이드) → 스포트라이트
+# 앱 소개(가이드) → 스포트라이트(코치마크)
 
-여러 장짜리 소개 슬라이드 대신, **실제 화면 위에서** 주요 버튼을 하나씩 밝게 비추고 설명하는 방식(코치마크)을 씁니다.
+물친자들에서 만들고 라이더 가계부가 옮겨 쓴 방식(물친자들 `lib/manual/`, 라이더 가계부 `lib/coach/`). 패키지 없이 직접 그립니다.
 
-- 패키지: `tutorial_coach_mark` (또는 `showcaseview`). 앱마다 섞지 말고 새 앱은 `tutorial_coach_mark`.
-- 처음 한 번 자동 실행(본 적 있음을 기기에 저장). 설정 화면의 "앱 사용법 다시 보기"로 언제든 다시 실행.
-- 단계는 3~5개. 각 단계 문장은 한 줄, "무엇을 누르면 무엇이 된다".
-- 모든 단계에 "건너뛰기".
-- 비출 위젯에 `GlobalKey`를 달고, 화면이 다 그려진 뒤(`WidgetsBinding.instance.addPostFrameCallback`) 시작합니다.
-- 공지 팝업·업데이트 팝업과 겹치지 않게 순서를 지킵니다: 공지 팝업 → 업데이트 확인 → 스포트라이트(라이더 가계부와 같은 순서).
-- 같은 GlobalKey가 두 번 그려지면 오류가 납니다. 겹칠 수 있는 화면에는 가이드를 띄울 때만 키를 붙입니다([pitfalls.md](../code-rules/pitfalls.md)).
-- 가이드 단계 정의(키, 문구)는 `features/guide/` 한 파일에 모읍니다. 화면이 바뀌면 같이 고칩니다.
+## 구성
+
+| 파일 | 내용 |
+|---|---|
+| `coach_targets.dart` | 비출 자리 목록 `enum CoachTarget` + `coachKey(CoachTarget.xxx)`(GlobalKey) |
+| `coach_steps.dart` | 단계 목록 `coachSteps(...)`(제목·본문 상수, 비출 자리, 옮길 `route`) |
+| `provider/coach_tour_mixin.dart` | 시작·다음·건너뛰기 `CoachTourMixin` |
+| `widgets/coach_tour_overlay_widget.dart` | 덮개 `CoachTourOverlayWidget`(검정 60% + 비추는 자리 흰 테두리 + 설명 카드) |
+
+## 규칙
+
+- 처음 메인에 왔을 때 한 번(알림 권한·공지·업데이트 다음). 본 것은 기기에 저장(`kCoachSeenPrefsKey`).
+- 설정 "도움·정책" 맨 위 "사용법 다시 보기"로 다시 엽니다.
+- 자리 표시는 `KeyedSubtree(key: coachKey(...))`. 같은 GlobalKey가 동시에 두 번 그려지면 오류 → 겹칠 수 있는 화면에는 필요할 때만 키를 붙입니다.
+- 다른 화면의 칸을 비추려면 단계에 `route`를 주고 그 화면으로 옮깁니다. 끝나거나 건너뛰면 메인으로.
+- 긴 목록 아래 칸을 비추면 미리 그려 두도록 `cacheExtent`를 키웁니다.
+- 첫 단계는 환영 문구, 마지막 단계는 "사용법 다시 보기" 위치 안내. 모든 단계에 "건너뛰기".
+- 단계가 바뀌면(기능 추가) 기존 사용자도 한 번 다시 보게 할지 정하고, 필요하면 저장 키를 바꿉니다.
+- 테스트 도우미(`mockPrefs`)는 기본으로 "본 것"으로 둡니다(다른 위젯 테스트를 가리지 않게).

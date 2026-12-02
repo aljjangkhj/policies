@@ -1,49 +1,50 @@
 # 메인 공지 팝업 (강제 업데이트 포함)
 
-앱이 홈 화면에 들어올 때 원격 설정 JSON을 읽고 아래 순서로 처리합니다.
+라이더 가계부 방식(`lib/notice/`, `lib/app_update/`)을 기준으로 합니다. 앱 업데이트 없이 **Supabase 대시보드(Table Editor)** 에서만 켜고 끕니다.
 
-1. **강제 업데이트**: 현재 버전 < `minVersion` → 닫을 수 없는 팝업. 버튼은 "업데이트" 하나(스토어 열기). 뒤로가기로도 안 닫힘(`PopScope(canPop: false)`).
-2. **선택 업데이트**: 현재 버전 < `latestVersion` → "업데이트 / 나중에" 팝업(iOS). Android는 [in-app-update.md](in-app-update.md)로 처리.
-3. **공지**: `notice`가 있고, 기간 안이고, 사용자가 "다시 보지 않기"를 누르지 않은 공지 → 팝업. 버튼 "닫기", "다시 보지 않기"(공지 `id`를 기기에 저장).
+## 서버: `<접두어>_app_flags` 테이블
 
-## 원격 설정 JSON
+앱 동작을 켜고 끄는 플래그 테이블 하나에 공지·최소 버전도 같이 둡니다(라이더 가계부 `ledger_app_flags`, 물친자들 `app_flags`).
 
-위치: 이 레파짓(`aljjangkhj/policies`)의 `app-config/<slug>.json`
-주소: `https://aljjangkhj.github.io/policies/app-config/<slug>.json`
-
-```json
-{
-  "minVersion": "1.0.0",
-  "latestVersion": "1.2.0",
-  "storeUrl": {
-    "android": "https://play.google.com/store/apps/details?id=패키지명",
-    "ios": "https://apps.apple.com/app/id앱ID"
-  },
-  "inquiryUrl": "https://open.kakao.com/o/XXXXXXX",
-  "notice": {
-    "id": "2026-12-01-maintenance",
-    "title": "점검 안내",
-    "body": "12월 3일 02:00~04:00 서버 점검이 있습니다.",
-    "startAt": "2026-12-01T00:00:00+09:00",
-    "endAt": "2026-12-03T04:00:00+09:00",
-    "linkUrl": null,
-    "platforms": ["android", "ios"]
-  }
-}
+```sql
+create table public.<prefix>_app_flags (
+  key text primary key check (char_length(key) between 1 and 50),
+  enabled boolean not null default false,
+  value text not null default '' check (char_length(value) <= 100),        -- min_version 값
+  title text not null default '' check (char_length(title) <= 100),        -- 공지 제목
+  message text not null default '' check (char_length(message) <= 2000),   -- 공지 본문(줄바꿈 그대로)
+  link_url text not null default '' check (char_length(link_url) <= 500),  -- 있으면 "자세히 보기"
+  blocking boolean not null default false,                                 -- 닫을 수 없는 공지
+  updated_at timestamptz not null default now()
+);
+alter table public.<prefix>_app_flags enable row level security;
+create policy "<prefix>_app_flags_read" on public.<prefix>_app_flags
+  for select to anon, authenticated using (true);   -- 쓰기 정책 없음: 대시보드에서만 고침
+-- updated_at을 고칠 때마다 바꾸는 트리거(before update)도 둡니다.
+insert into public.<prefix>_app_flags (key) values ('app_notice'), ('min_version');
 ```
 
-- 공지가 없으면 `"notice": null`.
-- `id`를 바꾸면 "다시 보지 않기"를 눌렀던 사람에게도 다시 보입니다. 새 공지는 새 `id`.
-- 필드는 지우지 않고 추가만 합니다(구버전 앱이 깨지지 않게).
-- 버전 비교는 `major.minor.patch` 숫자 비교(문자열 비교 금지). 패키지 `pub_semver` 또는 직접 구현.
+| key | 쓰는 칸 | 동작 |
+|---|---|---|
+| `app_notice` | `enabled`, `title`, `message`, `link_url`, `blocking` | 메인(첫 탭)을 열 때·앱으로 돌아올 때 팝업 |
+| `min_version` | `enabled`, `value`(예 `1.2.0`) | 그보다 낮은 앱은 닫을 수 없는 "업데이트가 필요해요" 팝업만 |
 
-## 실패 처리
+## 앱
 
-- 네트워크 실패·JSON 오류면 **아무 팝업도 띄우지 않고** 넘어갑니다. 설정 서버 때문에 앱을 못 쓰는 일이 없게.
-- 타임아웃 3초.
-- 응답은 기기에 캐시해 두고, 다음 실행 때 실패하면 캐시의 `minVersion`은 그대로 적용합니다.
+순서: **강제 업데이트 → 공지 → 선택 업데이트 → 스포트라이트 가이드**(한 번에 하나씩).
 
-## 강제 업데이트 거는 법
+1. **강제 업데이트** (`updateRequired`, `ForceUpdateMixin`): `min_version`이 켜져 있고 지금 버전이 낮으면 닫을 수 없는 팝업. "업데이트" → 안드로이드 Play 인앱 업데이트, 아이폰 App Store 페이지.
+2. **공지** (`noticeToShow`, `AppNotice`):
+   - 꺼져 있거나 제목·본문이 모두 비면 안 띄움.
+   - `blocking`이면 늘 띄우고 "다시 확인"만(끄면 "다시 확인"으로 닫힘). 서버 점검처럼 앱을 쓰면 안 될 때.
+   - 그 외는 "확인"(이번 실행에 한 번)·"다시 보지 않기"(기기 저장). `link_url`이 있으면 "자세히 보기"(앱 안 브라우저).
+   - 공지 버전은 `updated_at`. 내용을 고치면 "다시 보지 않기"를 눌렀던 사람에게도 다시 뜹니다.
+3. **선택 업데이트**: [in-app-update.md](in-app-update.md).
 
-1. 새 버전이 양 스토어에 **모두 심사 통과·배포된 뒤**
-2. `app-config/<slug>.json`의 `minVersion`을 올려 푸시
+## 규칙
+
+- 서버를 못 읽으면 **막지 않습니다**(팝업 없이 넘어감).
+- 버전 비교는 숫자 비교(`isNewerVersion`, "1.0.10" > "1.0.9", `+빌드번호`는 뺌). 판단 함수는 `xxx_rules.dart`에 두고 테스트합니다.
+- 강제 업데이트는 **두 스토어에 그 버전이 다 올라간 뒤** 켭니다.
+- 강제 업데이트 기능이 없는 옛 버전 앱이 있으면, 옛 앱이 읽는 공지 줄을 `blocking`으로 켜서 업데이트를 안내합니다.
+- 공지가 끝나면 `enabled`를 끕니다.

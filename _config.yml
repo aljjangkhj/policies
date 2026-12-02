@@ -6,4 +6,3 @@ exclude:
   - README.md
   - CLAUDE.md
   - standards/
-  - app-config/README.md
