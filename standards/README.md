@@ -17,7 +17,9 @@
 
 ## 코드 규칙
 
-- [code-rules.md](code-rules.md) — 폴더 구조, Riverpod, go_router, 네이밍
+- [code-rules/README.md](code-rules/README.md) — 작업 원칙과 핵심 규칙 요약(먼저 읽기)
+  - 폴더 구조, Riverpod Notifier + freezed, SupabaseMixin, context mixin, 모델, 상수, go_router, 스타일, 테스트, 함정
+  - 물친자들·라이더 가계부에서 쓰던 규칙을 모은 것
 
 ## 공통 기능 체크리스트
 

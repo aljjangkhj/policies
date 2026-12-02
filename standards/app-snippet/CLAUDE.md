@@ -8,7 +8,8 @@
 코드를 짜거나 기능을 추가하기 전에 아래를 먼저 읽는다. 이 파일과 공통 규칙이 다르면 이 파일의 "공통 규칙 예외"가 우선한다.
 
 - 목록: https://raw.githubusercontent.com/aljjangkhj/policies/main/standards/README.md
-- 코드 규칙: https://raw.githubusercontent.com/aljjangkhj/policies/main/standards/code-rules.md
+- 코드 규칙(먼저 읽기): https://raw.githubusercontent.com/aljjangkhj/policies/main/standards/code-rules/README.md
+  (자세히: `standards/code-rules/` 의 structure, state-and-data, routing-style-test, pitfalls, supabase, new-app `.md`)
 - 기능별 문서: `https://raw.githubusercontent.com/aljjangkhj/policies/main/standards/features/<이름>.md`
   (in-app-update, in-app-review, keyboard-unfocus, bottom-safe-area, inquiry, spotlight-guide,
   notice-popup, social-login, guest-mode, store-assets, codemagic, connectivity-banner, legal-docs)

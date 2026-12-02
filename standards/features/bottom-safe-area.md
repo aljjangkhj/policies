@@ -4,7 +4,9 @@ Android 15(targetSdk 35)부터 edge-to-edge가 강제되어, 3버튼 내비게�
 
 ## 규칙
 
-- 화면 하단에 고정되는 것(저장 버튼, 커스텀 하단 바, 바텀시트 버튼)은 **반드시** `SafeArea(top: false, child: ...)`로 감싸거나 `MediaQuery.viewPaddingOf(context).bottom`만큼 여백을 줍니다.
+- 공통 함수 `bottomSystemInset(context)`(= `MediaQuery.viewPaddingOf(context).bottom`, `lib/widgets/common/`)를 둡니다. 물친자들·라이더 가계부가 쓰는 이름입니다.
+
+- 화면 하단에 고정되는 것(저장 버튼, 커스텀 하단 바, 바텀시트 버튼)은 **반드시** 아래 여백에 `bottomSystemInset(context)`를 더하거나 `SafeArea(top: false, child: ...)`로 감쌉니다.
 - `Scaffold.bottomNavigationBar`에 Material `NavigationBar`/`BottomNavigationBar`를 쓰면 자동 처리됩니다. 직접 만든 위젯이면 직접 처리합니다.
 - 바텀시트: `showModalBottomSheet(useSafeArea: true, ...)` + 내부 버튼 영역 `SafeArea`.
 - 목록 마지막 항목이 가려지지 않게 `ListView`의 `padding`에 하단 inset을 더합니다.
