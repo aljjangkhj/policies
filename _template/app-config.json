@@ -1,0 +1,10 @@
+{
+  "minVersion": "1.0.0",
+  "latestVersion": "1.0.0",
+  "storeUrl": {
+    "android": "https://play.google.com/store/apps/details?id=PACKAGE_NAME",
+    "ios": "https://apps.apple.com/app/idAPP_ID"
+  },
+  "inquiryUrl": "https://open.kakao.com/o/XXXXXXX",
+  "notice": null
+}
