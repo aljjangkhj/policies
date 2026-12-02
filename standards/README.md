@@ -7,6 +7,11 @@
 - 원문(raw): `https://raw.githubusercontent.com/aljjangkhj/policies/main/standards/<파일>`
 - 앱 레파짓 `CLAUDE.md` 뼈대: [`app-snippet/CLAUDE.md`](app-snippet/CLAUDE.md) (6KB 이하 규칙: [`claude-md.md`](claude-md.md))
 
+## 공통으로 하는 것 / 안 하는 것
+
+- **공통**: 기능(무엇을 하는지·언제·어떤 흐름), 코드 구조·규칙, 출시·운영 방식.
+- **공통 아님**: 디자인(색·글꼴·모양·크기·애니메이션). 앱마다 다르니 각 앱 레파짓에서 정합니다. 이 폴더 문서에 디자인 값이 보이면 지웁니다.
+
 ## 우선순위
 
 1. 앱 레파짓의 `CLAUDE.md`에 적힌 앱별 예외

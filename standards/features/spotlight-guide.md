@@ -9,7 +9,7 @@
 | `coach_targets.dart` | 비출 자리 목록 `enum CoachTarget` + `coachKey(CoachTarget.xxx)`(GlobalKey) |
 | `coach_steps.dart` | 단계 목록 `coachSteps(...)`(제목·본문 상수, 비출 자리, 옮길 `route`) |
 | `provider/coach_tour_mixin.dart` | 시작·다음·건너뛰기 `CoachTourMixin` |
-| `widgets/coach_tour_overlay_widget.dart` | 덮개 `CoachTourOverlayWidget`(검정 60% + 비추는 자리 흰 테두리 + 설명 카드) |
+| `widgets/coach_tour_overlay_widget.dart` | 덮개 `CoachTourOverlayWidget`(화면을 덮고 비출 자리만 드러내며 설명 카드를 보여 줌, 모양은 앱 디자인대로) |
 
 ## 규칙
 
