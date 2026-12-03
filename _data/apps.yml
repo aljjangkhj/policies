@@ -15,3 +15,6 @@
 - slug: delivery-ledger
   name: 라이더 가계부
   docs: [privacy, terms, account-deletion]
+- slug: memories
+  name: 학급 추억 앱 (가칭)
+  docs: [privacy, terms, account-deletion]
