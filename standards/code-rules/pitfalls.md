@@ -37,7 +37,7 @@
 ## 로그인
 
 - 소셜 로그인을 SDK + `signInWithIdToken`으로만 하면 `Supabase.initialize`에 `authOptions: FlutterAuthClientOptions(detectSessionInUri: false)`를 줘요. 안 주면 카카오 복귀 주소(`?code=`)를 Supabase가 읽어 "Code verifier could not be found" 오류가 나요.
-- 카카오: 카카오톡이 깔려 있어도 계정 연결이 안 돼 있으면 `loginWithKakaoTalk`이 `NotSupportError`로 실패해요. 사용자가 닫은 경우(`CANCELED`)가 아니면 `loginWithKakaoAccount`로 다시 시도해요. Supabase에 id 토큰을 넘기려면 카카오 콘솔에서 OpenID Connect를 켜요. 앱(SDK)에서 받은 id 토큰의 대상(aud)은 **네이티브 앱 키**라서, Supabase Kakao 제공자의 Client ID에 `REST API 키,네이티브 앱 키`처럼 쉼표로 둘 다 넣어요(REST API 키가 앞). 안 넣으면 `Unacceptable audience in id_token`.
+- 카카오: 카카오톡이 깔려 있어도 계정 연결이 안 돼 있으면 `loginWithKakaoTalk`이 `NotSupportError`로 실패해요. 사용자가 닫은 경우(`CANCELED`)가 아니면 `loginWithKakaoAccount`로 다시 시도해요. Supabase에 id 토큰을 넘기려면 카카오 콘솔에서 OpenID Connect를 켜요. 앱(SDK)에서 받은 id 토큰의 대상(aud)은 **네이티브 앱 키**라서, Supabase Kakao 제공자의 Client ID에 `REST API 키,네이티브 앱 키`처럼 쉼표로 둘 다 넣어요(REST API 키가 앞). 안 넣으면 `Unacceptable audience in id_token`. 카카오 id 토큰의 이메일은 Supabase가 "인증 안 된 이메일"로 봐서 `provider_email_needs_verification`(Unverified email with kakao)이 나요. 소셜 로그인만 쓰는 앱은 Supabase Email 제공자의 **Confirm email**을 꺼요.
 - 카카오 Flutter SDK 2.x: 로그인 복귀 Activity는 `com.kakao.sdk.flutter.auth.AuthCodeHandlerActivity`예요. 1.x 이름(`com.kakao.sdk.flutter.AuthCodeCustomTabsActivity`)이 매니페스트에 남아 있으면 카카오계정 로그인 후 돌아올 때 `ClassNotFoundException`으로 앱이 꺼져요. `KakaoSdk.init`은 Future라 `runApp` 전에 `await`해요.
 - 애플: 애플에는 nonce의 SHA-256(`crypto` 패키지)을, Supabase `signInWithIdToken`에는 원래 nonce를 보내요. Supabase Apple Client IDs에 번들 ID를 넣어요.
 - iOS 구글: Supabase Google 제공자에서 "Skip nonce checks"를 켜요.
