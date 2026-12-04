@@ -10,6 +10,7 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Read build status for the release commit
+        id: lookup
         env:
           CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
         shell: bash
@@ -26,6 +27,7 @@ jobs:
             --output "$response" https://api.codemagic.io/builds
           python3 - "$response" <<'PY'
           import json
+          import os
           import re
           import sys
 
@@ -34,6 +36,7 @@ jobs:
           builds = result["builds"]
           target = "2a16d5bfef7c777f76fd380ea1e982a3c2d6822d"
           matches = 0
+          states = {}
           for build in builds:
               commit = build.get("commit")
               if isinstance(commit, dict):
@@ -42,9 +45,49 @@ jobs:
                       and build.get("tag") != "v2.1.1"):
                   continue
               matches += 1
+              workflow = build.get("workflowId")
+              state = build.get("status")
+              if workflow in ("android-production", "ios-production") and isinstance(state, str):
+                  states.setdefault(workflow.split("-")[0], state.lower())
               fields = [build.get(key) for key in ("workflowId", "status", "_id")]
               print(" ".join(value if isinstance(value, str)
                              and re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", value)
                              else "unknown" for value in fields))
           print(f"Matching builds in returned page: {matches}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
+              for platform in ("android", "ios"):
+                  state = states.get(platform, "missing")
+                  if state in ("finished", "success", "succeeded"):
+                      outcome = "success"
+                  elif state in ("failed", "canceled", "cancelled", "skipped", "timeout"):
+                      outcome = "failed"
+                  elif state == "missing":
+                      outcome = "missing"
+                  else:
+                      outcome = "active"
+                  print(f"{platform}={outcome}", file=outputs)
           PY
+      - name: Android build succeeded
+        if: steps.lookup.outputs.android == 'success'
+        run: echo 'Android build succeeded'
+      - name: Android build failed or canceled
+        if: steps.lookup.outputs.android == 'failed'
+        run: echo 'Android build failed or canceled'
+      - name: Android build queued or running
+        if: steps.lookup.outputs.android == 'active'
+        run: echo 'Android build queued or running'
+      - name: Android build not found in API response
+        if: steps.lookup.outputs.android == 'missing'
+        run: echo 'Android build not found in API response'
+      - name: iOS build succeeded
+        if: steps.lookup.outputs.ios == 'success'
+        run: echo 'iOS build succeeded'
+      - name: iOS build failed or canceled
+        if: steps.lookup.outputs.ios == 'failed'
+        run: echo 'iOS build failed or canceled'
+      - name: iOS build queued or running
+        if: steps.lookup.outputs.ios == 'active'
+        run: echo 'iOS build queued or running'
+      - name: iOS build not found in API response
+        if: steps.lookup.outputs.ios == 'missing'
+        run: echo 'iOS build not found in API response'
