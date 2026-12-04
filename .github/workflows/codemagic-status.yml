@@ -1,0 +1,50 @@
+name: Codemagic 2.1.1 status
+on:
+  push:
+    branches: [ops/codemagic-status-v2.1.1]
+    paths: [.github/workflows/codemagic-status.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read build status for the release commit
+        env:
+          CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$CODEMAGIC_API_TOKEN" ]; then
+            echo 'CODEMAGIC_API_TOKEN is unavailable to this run.' >&2
+            exit 1
+          fi
+          response=$(mktemp)
+          trap 'rm -f "$response"' EXIT
+          curl --silent --show-error --fail --max-time 20 \
+            --header "x-auth-token: $CODEMAGIC_API_TOKEN" \
+            --output "$response" https://api.codemagic.io/builds
+          python3 - "$response" <<'PY'
+          import json
+          import re
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as source:
+              result = json.load(source)
+          builds = result["builds"]
+          target = "2a16d5bfef7c777f76fd380ea1e982a3c2d6822d"
+          matches = 0
+          for build in builds:
+              commit = build.get("commit")
+              if isinstance(commit, dict):
+                  commit = commit.get("hash") or commit.get("sha")
+              if (commit != target and build.get("commitHash") != target
+                      and build.get("tag") != "v2.1.1"):
+                  continue
+              matches += 1
+              fields = [build.get(key) for key in ("workflowId", "status", "_id")]
+              print(" ".join(value if isinstance(value, str)
+                             and re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", value)
+                             else "unknown" for value in fields))
+          print(f"Matching builds in returned page: {matches}")
+          PY
