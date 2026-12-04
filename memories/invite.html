@@ -1,0 +1,70 @@
+---
+layout: null
+permalink: /memories/invite/
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>우리 반 초대장</title>
+<style>
+  :root { --bg:#F6F1E7; --card:#FFFDF7; --ink:#1E2A33; --muted:#6B7280; --accent:#FFC84A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14191E; --card:#1E262E; --ink:#F2EEE6; --muted:#A3ACB5; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+         background-image:radial-gradient(var(--muted) 1px, transparent 1px); background-size:16px 16px; }
+  main { max-width:440px; margin:0 auto; padding:32px 16px 48px; }
+  .card { background:var(--card); border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:20px; margin-bottom:20px; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  p { line-height:1.6; margin:0 0 8px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .code { font-family:ui-monospace,Menlo,monospace; font-size:34px; letter-spacing:6px; text-align:center; padding:12px 0; }
+  a.btn { display:block; text-align:center; text-decoration:none; color:var(--ink); background:var(--accent);
+          border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:14px; font-weight:700; margin:0 4px 14px 0; }
+  a.btn.secondary { background:var(--card); }
+  ol { padding-left:20px; margin:8px 0 0; line-height:1.8; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>우리 반에 초대받았어요</h1>
+    <p>학생들이 선생님을 우리 반 공간에 초대했어요. 반 친구들과 함께 학교생활 추억을 남겨 주세요.</p>
+  </div>
+  <div class="card">
+    <p class="muted">초대코드</p>
+    <div class="code" id="code">------</div>
+    <p class="muted">앱을 설치한 뒤 "초대코드로 들어가기"에 이 코드를 넣으면 바로 이 반으로 연결돼요.</p>
+  </div>
+  <a class="btn" id="open" href="#">앱에서 열기</a>
+  <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.futureh.memories">Google Play에서 받기</a>
+  <a class="btn secondary" href="https://apps.apple.com/kr/search?term=%ED%95%99%EA%B8%89%20%EC%B6%94%EC%96%B5">App Store에서 받기</a>
+  <div class="card">
+    <p><strong>선생님은 이렇게 들어와요</strong></p>
+    <ol>
+      <li>앱 설치 후 로그인·가입</li>
+      <li>초대코드 입력 → 역할(담임·부담임·교과) 고르기</li>
+      <li>재직증명서 올리기(검수 후 바로 파기)</li>
+      <li>반 학생들이 "우리 선생님이 맞아요"를 누르면 승인</li>
+    </ol>
+  </div>
+  <p class="muted"><a href="/policies/memories/privacy/">개인정보처리방침</a></p>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get('code') || '';
+    var code = raw.replace(/\s/g, '').toUpperCase();
+    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) code = '';
+    document.getElementById('code').textContent = code || '------';
+    var open = document.getElementById('open');
+    if (code) {
+      open.href = 'com.futureh.memories://invite?code=' + code;
+    } else {
+      open.style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>
