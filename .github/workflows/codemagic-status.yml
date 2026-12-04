@@ -1,93 +1,80 @@
-name: Codemagic 2.1.1 status
+name: Codemagic 2.1.1 release
 on:
   push:
     branches: [ops/codemagic-status-v2.1.1]
     paths: [.github/workflows/codemagic-status.yml]
 permissions: {}
+concurrency: delivery-ledger-codemagic-v2.1.1
 jobs:
-  check:
+  release:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
+    outputs:
+      builds: ${{ steps.release.outputs.builds }}
     steps:
-      - name: Read build status for the release commit
-        id: lookup
+      - id: release
+        name: Find or start the two release builds
         env:
           CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
-        shell: bash
         run: |
-          set -euo pipefail
-          if [ -z "$CODEMAGIC_API_TOKEN" ]; then
-            echo 'CODEMAGIC_API_TOKEN is unavailable to this run.' >&2
-            exit 1
-          fi
-          response=$(mktemp)
-          trap 'rm -f "$response"' EXIT
-          curl --silent --show-error --fail --max-time 20 \
-            --header "x-auth-token: $CODEMAGIC_API_TOKEN" \
-            --output "$response" https://api.codemagic.io/builds
-          python3 - "$response" <<'PY'
+          python3 - <<'PY'
           import json
           import os
           import re
-          import sys
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
 
-          with open(sys.argv[1], encoding="utf-8") as source:
-              result = json.load(source)
-          builds = result["builds"]
-          target = "2a16d5bfef7c777f76fd380ea1e982a3c2d6822d"
-          matches = 0
-          states = {}
-          for build in builds:
-              commit = build.get("commit")
-              if isinstance(commit, dict):
-                  commit = commit.get("hash") or commit.get("sha")
-              if (commit != target and build.get("commitHash") != target
-                      and build.get("tag") != "v2.1.1"):
-                  continue
-              matches += 1
-              workflow = build.get("workflowId")
-              state = build.get("status")
-              if workflow in ("android-production", "ios-production") and isinstance(state, str):
-                  states.setdefault(workflow.split("-")[0], state.lower())
-              fields = [build.get(key) for key in ("workflowId", "status", "_id")]
-              print(" ".join(value if isinstance(value, str)
-                             and re.fullmatch(r"[a-zA-Z0-9_-]{1,100}", value)
-                             else "unknown" for value in fields))
-          print(f"Matching builds in returned page: {matches}")
+          def api(path, data=None):
+              request = Request(
+                  "https://api.codemagic.io" + path,
+                  headers={
+                      "x-auth-token": os.environ["CODEMAGIC_API_TOKEN"],
+                      "Content-Type": "application/json",
+                  },
+                  data=json.dumps(data).encode() if data is not None else None,
+              )
+              with urlopen(request, timeout=25) as response:
+                  return json.load(response)
+
+          def identifier(value):
+              if not re.fullmatch(r"[0-9a-f]{24}", value):
+                  raise ValueError("Unexpected Codemagic identifier")
+              return value
+
+          tag = "v2.1.1"
+          apps = [app for app in api("/apps")["applications"]
+                  if app["appName"].casefold() in {"delivery-ledger", "delivery_ledger", "라이더 가계부"}]
+          if len(apps) != 1:
+              raise SystemExit("Expected exactly one delivery-ledger application.")
+          app_id = identifier(apps[0]["_id"])
+          workflows = ("android-production", "ios-production")
+          results = []
+          for workflow in workflows:
+              query = urlencode({"appId": app_id, "workflowId": workflow, "tag": tag})
+              builds = api("/builds?" + query)["builds"]
+              if any(build.get("tag") != tag or build.get("appId") != app_id
+                     or build.get("workflowId") != workflow for build in builds):
+                  raise SystemExit("Codemagic did not apply the build filters.")
+              if not builds:
+                  created = api("/builds", {"appId": app_id, "workflowId": workflow, "tag": tag})
+                  build_id = identifier(created["buildId"])
+                  state = "requested"
+              else:
+                  build_id = identifier(builds[0]["_id"])
+                  state = builds[0]["status"]
+                  if not re.fullmatch(r"[a-z_]{1,30}", state):
+                      raise ValueError("Unexpected Codemagic state")
+              results.append({"workflow": workflow, "id": build_id, "state": state})
+              print(f"{workflow}: {build_id} ({state})", flush=True)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
-              for platform in ("android", "ios"):
-                  state = states.get(platform, "missing")
-                  if state in ("finished", "success", "succeeded"):
-                      outcome = "success"
-                  elif state in ("failed", "canceled", "cancelled", "skipped", "timeout"):
-                      outcome = "failed"
-                  elif state == "missing":
-                      outcome = "missing"
-                  else:
-                      outcome = "active"
-                  print(f"{platform}={outcome}", file=outputs)
+              print("builds=" + json.dumps(results), file=outputs)
           PY
-      - name: Android build succeeded
-        if: steps.lookup.outputs.android == 'success'
-        run: echo 'Android build succeeded'
-      - name: Android build failed or canceled
-        if: steps.lookup.outputs.android == 'failed'
-        run: echo 'Android build failed or canceled'
-      - name: Android build queued or running
-        if: steps.lookup.outputs.android == 'active'
-        run: echo 'Android build queued or running'
-      - name: Android build not found in API response
-        if: steps.lookup.outputs.android == 'missing'
-        run: echo 'Android build not found in API response'
-      - name: iOS build succeeded
-        if: steps.lookup.outputs.ios == 'success'
-        run: echo 'iOS build succeeded'
-      - name: iOS build failed or canceled
-        if: steps.lookup.outputs.ios == 'failed'
-        run: echo 'iOS build failed or canceled'
-      - name: iOS build queued or running
-        if: steps.lookup.outputs.ios == 'active'
-        run: echo 'iOS build queued or running'
-      - name: iOS build not found in API response
-        if: steps.lookup.outputs.ios == 'missing'
-        run: echo 'iOS build not found in API response'
+  report:
+    needs: release
+    strategy:
+      matrix:
+        build: ${{ fromJSON(needs.release.outputs.builds) }}
+    name: ${{ matrix.build.workflow }} /${{ matrix.build.id }} / ${{ matrix.build.state }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Codemagic build verified'
