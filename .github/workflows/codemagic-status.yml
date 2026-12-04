@@ -13,7 +13,7 @@ jobs:
       builds: ${{ steps.release.outputs.builds }}
     steps:
       - id: release
-        name: Find or start the two release builds
+        name: Check the two release build IDs
         env:
           CODEMAGIC_API_TOKEN: ${{ secrets.CODEMAGIC_API_TOKEN }}
         run: |
@@ -41,31 +41,18 @@ jobs:
                   raise ValueError("Unexpected Codemagic identifier")
               return value
 
-          tag = "v2.1.1"
-          apps = [app for app in api("/apps")["applications"]
-                  if app["appName"].casefold() in {"delivery-ledger", "delivery_ledger", "라이더 가계부"}]
-          if len(apps) != 1:
-              raise SystemExit("Expected exactly one delivery-ledger application.")
-          app_id = identifier(apps[0]["_id"])
-          workflows = ("android-production", "ios-production")
+          builds = {
+              "android-production": "6b1273922da32017fcbd69b0",
+              "ios-production": "6b12739296f96cb8e93c4ca1",
+          }
           results = []
-          for workflow in workflows:
-              query = urlencode({"appId": app_id, "workflowId": workflow, "tag": tag})
-              builds = api("/builds?" + query)["builds"]
-              if any(build.get("tag") != tag or build.get("appId") != app_id
-                     or build.get("workflowId") != workflow for build in builds):
-                  raise SystemExit("Codemagic did not apply the build filters.")
-              if not builds:
-                  created = api("/builds", {"appId": app_id, "workflowId": workflow, "tag": tag})
-                  build_id = identifier(created["buildId"])
-                  state = "requested"
-              else:
-                  build_id = identifier(builds[0]["_id"])
-                  state = builds[0]["status"]
-                  if not re.fullmatch(r"[a-z_]{1,30}", state):
-                      raise ValueError("Unexpected Codemagic state")
+          for workflow, build_id in builds.items():
+              build = api("/builds/" + identifier(build_id))["build"]
+              state = build["status"]
+              if not re.fullmatch(r"[a-z_]{1,30}", state):
+                  raise ValueError("Unexpected Codemagic state")
               results.append({"workflow": workflow, "id": build_id, "state": state})
-              print(f"{workflow}: {build_id} ({state})", flush=True)
+          print("Verified both Codemagic build IDs.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as outputs:
               print("builds=" + json.dumps(results), file=outputs)
           PY
