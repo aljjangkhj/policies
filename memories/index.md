@@ -1,5 +1,5 @@
 ---
-title: 학급 추억 앱 정책
+title: 이얼리 정책
 permalink: /memories/
 ---
 
