@@ -1,0 +1,64 @@
+---
+layout: null
+permalink: /memories/role/
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>선생님 초대장</title>
+<style>
+  :root { --bg:#F6F1E7; --card:#FFFDF7; --ink:#1E2A33; --muted:#6B7280; --accent:#FFC84A; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14191E; --card:#1E262E; --ink:#F2EEE6; --muted:#A3ACB5; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+         background-image:radial-gradient(var(--muted) 1px, transparent 1px); background-size:16px 16px; }
+  main { max-width:440px; margin:0 auto; padding:32px 16px 48px; }
+  .card { background:var(--card); border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:20px; margin-bottom:20px; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  p { line-height:1.6; margin:0 0 8px; }
+  .muted { color:var(--muted); font-size:14px; }
+  .code { font-family:ui-monospace,Menlo,monospace; font-size:34px; letter-spacing:6px; text-align:center; padding:12px 0; }
+  a.btn { display:block; text-align:center; text-decoration:none; color:var(--ink); background:var(--accent);
+          border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:14px; font-weight:700; margin:0 4px 14px 0; }
+  a.btn.secondary { background:var(--card); }
+  ol { padding-left:20px; margin:8px 0 0; line-height:1.8; }
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <h1>선생님으로 초대받았어요</h1>
+    <p>같은 학교 선생님이 이얼리의 학년부장 또는 우리 반 선생님으로 초대했어요. 앱에서 이 링크를 열면 초대 내용을 볼 수 있어요.</p>
+  </div>
+  <a class="btn" id="open" href="#">앱에서 열기</a>
+  <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.futureh.memories">Google Play에서 받기</a>
+  <a class="btn secondary" href="https://apps.apple.com/kr/search?term=%ED%95%99%EA%B8%89%20%EC%B6%94%EC%96%B5">App Store에서 받기</a>
+  <div class="card">
+    <p><strong>이렇게 들어와요</strong></p>
+    <ol>
+      <li>앱 설치 후 로그인·가입</li>
+      <li>이 페이지로 돌아와 "앱에서 열기"</li>
+      <li>초대를 받으면 바로 학년부장 또는 반 선생님이 돼요(한 번만, 7일)</li>
+      <li>7일 안에 재직증명서를 올려야 해요(검수 후 바로 파기)</li>
+    </ol>
+  </div>
+  <p class="muted"><a href="/policies/memories/privacy/">개인정보처리방침</a></p>
+</main>
+<script>
+  (function () {
+    var raw = new URLSearchParams(location.search).get('code') || '';
+    var code = raw.replace(/\s/g, '').toLowerCase();
+    if (!/^[0-9a-f]{32}$/.test(code)) code = '';
+    var open = document.getElementById('open');
+    if (code) {
+      open.href = 'com.futureh.memories://role?code=' + code;
+    } else {
+      open.style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>
