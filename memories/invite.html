@@ -38,6 +38,11 @@ permalink: /memories/invite/
     <div class="code" id="code">------</div>
     <p class="muted">앱을 설치한 뒤 "초대코드로 들어가기"에 이 코드를 넣으면 바로 이 반으로 연결돼요.</p>
   </div>
+  <div class="card" id="refbox" style="display:none">
+    <p class="muted">초대한 친구 코드</p>
+    <div class="code" id="ref" style="font-size:24px"></div>
+    <p class="muted">앱을 새로 설치했다면 초대코드를 넣는 화면의 "초대한 친구 코드"에 이 코드도 적어 주세요.</p>
+  </div>
   <a class="btn" id="open" href="#">앱에서 열기</a>
   <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.futureh.memories">Google Play에서 받기</a>
   <a class="btn secondary" href="https://apps.apple.com/kr/search?term=%ED%95%99%EA%B8%89%20%EC%B6%94%EC%96%B5">App Store에서 받기</a>
@@ -59,8 +64,15 @@ permalink: /memories/invite/
     if (!/^[A-HJ-NP-Z2-9]{6}$/.test(code)) code = '';
     document.getElementById('code').textContent = code || '------';
     var open = document.getElementById('open');
+    // 초대한 친구의 코드(ref)가 있으면 앱으로 같이 넘겨요.
+    var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/\s/g, '').toUpperCase();
+    if (!/^[A-HJ-NP-Z2-9]{6}$/.test(ref)) ref = '';
+    if (ref) {
+      document.getElementById('ref').textContent = ref;
+      document.getElementById('refbox').style.display = 'block';
+    }
     if (code) {
-      open.href = 'com.futureh.memories://invite?code=' + code;
+      open.href = 'com.futureh.memories://invite?code=' + code + (ref ? '&ref=' + ref : '');
     } else {
       open.style.display = 'none';
     }
