@@ -1,0 +1,58 @@
+---
+title: 이얼리 아동 안전 표준
+permalink: /memories/child-safety/
+---
+
+# 이얼리 아동 안전 표준
+
+시행일: 2026년 12월 22일
+
+모바일 앱 "이얼리 (Yearly)"(이하 "앱")는 **아동·청소년 성착취와 학대(CSAE)를 어떤 경우에도 허용하지 않습니다.** 이 문서는 이얼리 운영자(이하 "운영자")가 앱에서 지키는 기준입니다. 사진, 글, 댓글, 반 채팅, 1:1 대화, 방명록, 닉네임, 방 꾸미기 등 앱의 모든 곳에 적용합니다.
+
+[English summary](#english-summary)
+
+## 1. 금지하는 행위
+- 아동·청소년 성착취물(CSAM)을 올리거나 보내거나 요구하거나 나누는 것. 실제 사진·영상뿐 아니라 합성하거나 AI로 만든 것, 그림도 포함합니다.
+- 성적인 목적으로 아동·청소년에게 접근해 친해지려 하는 것(그루밍)
+- 아동·청소년에게 성적인 말을 하거나 성적인 사진·만남을 요구하는 것
+- 사진이나 비밀을 빌미로 협박하는 것
+- 아동·청소년을 성적인 대상으로 표현하거나, 성매매·인신매매로 이끌거나, 이런 행위를 부추기고 감싸는 것
+
+## 2. 앱에서 신고하고 차단하기
+- **신고**: 사진·글·댓글·채팅·1:1 대화·방명록을 앱 안에서 바로 신고할 수 있습니다. 1:1 대화는 메시지를 길게 눌러 신고합니다. 누가 신고했는지 상대에게 알리지 않습니다. 닉네임이나 프로필처럼 신고 단추가 없는 것은 앱의 문의나 아래 담당 연락처로 알려 주세요.
+- **차단**: 원하지 않는 이용자를 차단하면 서로 1:1 대화를 보낼 수 없습니다.
+- 급하거나 앱을 쓸 수 없으면 아래 담당 연락처로 알려 주세요. **성착취물로 보이는 사진·영상은 저장하거나 이메일에 붙이지 말고** 어디에서 보았는지(반, 닉네임, 시각)만 적어 주세요.
+- 지금 위험한 상황이면 먼저 **경찰 112**에 신고해 주세요. 청소년상담전화 1388, 여성긴급전화 1366에서도 도움을 받을 수 있습니다.
+
+## 3. 운영자가 하는 일
+- 아동 안전에 관한 신고를 다른 신고보다 먼저 확인합니다.
+- 성착취물이나 금지 행위를 확인하면 해당 내용을 지우거나 볼 수 없게 하고, 올린 계정을 정지합니다.
+- 관련 법에 따라 경찰 등 관계 기관에 신고하고, 법에 따른 수사 요청에 협조합니다.
+
+## 4. 앱에 둔 안전장치
+- 만 14세 이상만 가입할 수 있습니다.
+- 1:1 대화는 같은 반 친구이거나 서로 팔로우한 사이만 할 수 있고, **같은 반의 선생님과 학생 사이에는 할 수 없습니다.** 1:1 대화로는 사진을 보낼 수 없습니다.
+- 사진첩·반 채팅은 같은 반에 승인된 사람만 볼 수 있고, 연락처·주소는 받지 않습니다.
+- 학교 반의 선생님은 재직증명서로 확인합니다.
+
+## 5. 아동 안전 담당 연락처
+- 담당: 이얼리 운영자
+- 이메일: kimpresent54@gmail.com (제목에 "아동 안전"이라고 적어 주세요)
+
+함께 보기: [이용약관](../terms/) · [개인정보처리방침](../privacy/)
+
+---
+
+## English summary
+
+**Yearly (이얼리) – Child Safety Standards.** Effective December 22, 2026.
+
+Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These standards apply to all content and conduct in the app, including photos, posts, comments, class chat, direct messages, guestbooks and nicknames.
+
+- **Prohibited:** child sexual abuse material (CSAM) in any form, including edited or AI-generated content; grooming; sexual messages to or solicitation of minors; sextortion; sexualization or trafficking of minors; and promoting any of these.
+- **In-app reporting:** users can report photos, posts, comments, chat messages, direct messages and guestbook entries inside the app, and can block other users. Anything else (such as a nickname or profile) can be reported through in-app support or the contact below.
+- **Our action:** we review child safety reports first. When we confirm CSAM or prohibited conduct, we remove or disable access to the content, suspend the account, and report to the police or other relevant authorities as required by applicable law.
+- **Safeguards:** users must be 14 or older. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, and cannot contain photos.
+- **Child safety contact:** kimpresent54@gmail.com. Please do not attach suspected CSAM; tell us where you saw it instead.
+
+[← 이얼리 정책](../)
