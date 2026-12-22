@@ -19,7 +19,7 @@ permalink: /memories/child-safety/
 - 아동·청소년을 성적인 대상으로 표현하거나, 성매매·인신매매로 이끌거나, 이런 행위를 부추기고 감싸는 것
 
 ## 2. 앱에서 신고하고 차단하기
-- **신고**: 사진·글·댓글·채팅·1:1 대화·방명록을 앱 안에서 바로 신고할 수 있습니다. 1:1 대화는 메시지를 길게 눌러 신고합니다. 누가 신고했는지 상대에게 알리지 않습니다. 닉네임이나 프로필처럼 신고 단추가 없는 것은 앱의 문의나 아래 담당 연락처로 알려 주세요.
+- **신고**: 사진·글·댓글·채팅·1:1 대화·방명록과 이용자를 앱 안에서 바로 신고할 수 있습니다. 1:1 대화는 메시지를 길게 눌러, 이용자는 그 사람의 방 오른쪽 위 메뉴에서 신고합니다. 누가 신고했는지 상대에게 알리지 않습니다.
 - **차단**: 원하지 않는 이용자를 차단하면 서로 1:1 대화를 보낼 수 없습니다.
 - 급하거나 앱을 쓸 수 없으면 아래 담당 연락처로 알려 주세요. **성착취물로 보이는 사진·영상은 저장하거나 이메일에 붙이지 말고** 어디에서 보았는지(반, 닉네임, 시각)만 적어 주세요.
 - 지금 위험한 상황이면 먼저 **경찰 112**에 신고해 주세요. 청소년상담전화 1388, 여성긴급전화 1366에서도 도움을 받을 수 있습니다.
@@ -50,7 +50,7 @@ permalink: /memories/child-safety/
 Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These standards apply to all content and conduct in the app, including photos, posts, comments, class chat, direct messages, guestbooks and nicknames.
 
 - **Prohibited:** child sexual abuse material (CSAM) in any form, including edited or AI-generated content; grooming; sexual messages to or solicitation of minors; sextortion; sexualization or trafficking of minors; and promoting any of these.
-- **In-app reporting:** users can report photos, posts, comments, chat messages, direct messages and guestbook entries inside the app, and can block other users. Anything else (such as a nickname or profile) can be reported through in-app support or the contact below.
+- **In-app reporting:** users can report photos, posts, comments, chat messages, direct messages, guestbook entries and other users inside the app, and can block other users.
 - **Our action:** we review child safety reports first. When we confirm CSAM or prohibited conduct, we remove or disable access to the content, suspend the account, and report to the police or other relevant authorities as required by applicable law.
 - **Safeguards:** users must be 14 or older. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, and cannot contain photos.
 - **Child safety contact:** kimpresent54@gmail.com. Please do not attach suspected CSAM; tell us where you saw it instead.
