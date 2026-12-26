@@ -5,7 +5,7 @@ permalink: /memories/child-safety/
 
 # 이얼리 아동 안전 표준
 
-시행일: 2026년 12월 22일
+시행일: 2026년 12월 26일
 
 모바일 앱 "이얼리 (Yearly)"(이하 "앱")는 **아동·청소년 성착취와 학대(CSAE)를 어떤 경우에도 허용하지 않습니다.** 이 문서는 이얼리 운영자(이하 "운영자")가 앱에서 지키는 기준입니다. 사진, 글, 댓글, 반 채팅, 1:1 대화, 방명록, 닉네임, 방 꾸미기 등 앱의 모든 곳에 적용합니다.
 
@@ -20,7 +20,7 @@ permalink: /memories/child-safety/
 
 ## 2. 앱에서 신고하고 차단하기
 - **신고**: 사진·글·댓글·채팅·1:1 대화·방명록과 이용자를 앱 안에서 바로 신고할 수 있습니다. 1:1 대화는 메시지를 길게 눌러, 이용자는 그 사람의 방 오른쪽 위 메뉴에서 신고합니다. 누가 신고했는지 상대에게 알리지 않습니다.
-- **차단**: 원하지 않는 이용자를 차단하면 서로 1:1 대화를 보낼 수 없습니다.
+- **차단**: 원하지 않는 이용자를 차단하면 서로 1:1 대화를 보내거나 서로의 방에 방명록을 남길 수 없고, 차단당한 사람은 내 방에 들어올 수 없습니다.
 - 급하거나 앱을 쓸 수 없으면 아래 담당 연락처로 알려 주세요. **성착취물로 보이는 사진·영상은 저장하거나 이메일에 붙이지 말고** 어디에서 보았는지(반, 닉네임, 시각)만 적어 주세요.
 - 지금 위험한 상황이면 먼저 **경찰 112**에 신고해 주세요. 청소년상담전화 1388, 여성긴급전화 1366에서도 도움을 받을 수 있습니다.
 
@@ -31,9 +31,9 @@ permalink: /memories/child-safety/
 
 ## 4. 앱에 둔 안전장치
 - 만 14세 이상만 가입할 수 있습니다.
-- 1:1 대화는 같은 반 친구이거나 서로 팔로우한 사이만 할 수 있고, **같은 반의 선생님과 학생 사이에는 할 수 없습니다.** 1:1 대화로는 사진을 보낼 수 없습니다.
-- 사진첩·반 채팅은 같은 반에 승인된 사람만 볼 수 있고, 연락처·주소는 받지 않습니다.
-- 학교 반의 선생님은 재직증명서로 확인합니다.
+- 1:1 대화는 같은 반 친구이거나 서로 팔로우한 사이만 할 수 있고, **같은 반의 선생님과 학생 사이, 선생님과 만 19세 미만 사이, 나이가 4년 이상 차이 나는 성인(만 19세 이상)과 만 19세 미만 사이에는 할 수 없습니다.** 1:1 대화로는 사진을 보낼 수 없습니다.
+- 학교 반의 사진첩·반 채팅은 그 반에 승인된 사람(재직 확인을 받고 반을 먼저 연 선생님 포함)만 볼 수 있습니다. 대학 강의실은 승인된 사람이 생기기 전까지 들어온 사람끼리 볼 수 있습니다. 전화번호·주소는 받지 않습니다.
+- 학교 반의 선생님은 재직증명서로 확인합니다. 학생들의 확인으로 먼저 들어온 선생님은 재직이 확인되기 전까지 학생 승인·실명 보기 같은 선생님 권한을 쓸 수 없습니다. 7일 안에 재직증명서를 내야 하며, 내지 않거나 확인받지 못하면 반에서 내보냅니다.
 
 ## 5. 아동 안전 담당 연락처
 - 담당: 이얼리 운영자
@@ -45,14 +45,14 @@ permalink: /memories/child-safety/
 
 ## English summary
 
-**Yearly (이얼리) – Child Safety Standards.** Effective December 22, 2026.
+**Yearly (이얼리) – Child Safety Standards.** Effective December 26, 2026.
 
 Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These standards apply to all content and conduct in the app, including photos, posts, comments, class chat, direct messages, guestbooks and nicknames.
 
 - **Prohibited:** child sexual abuse material (CSAM) in any form, including edited or AI-generated content; grooming; sexual messages to or solicitation of minors; sextortion; sexualization or trafficking of minors; and promoting any of these.
 - **In-app reporting:** users can report photos, posts, comments, chat messages, direct messages, guestbook entries and other users inside the app, and can block other users.
 - **Our action:** we review child safety reports first. When we confirm CSAM or prohibited conduct, we remove or disable access to the content, suspend the account, and report to the police or other relevant authorities as required by applicable law.
-- **Safeguards:** users must be 14 or older. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, and cannot contain photos.
+- **Safeguards:** users must be 14 or older. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, between a teacher and anyone under 19, or between an adult (19 or older) and a person under 19 whose ages are four or more years apart, and cannot contain photos.
 - **Child safety contact:** kimpresent54@gmail.com. Please do not attach suspected CSAM; tell us where you saw it instead.
 
 [← 이얼리 정책](../)
