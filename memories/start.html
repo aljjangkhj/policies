@@ -39,8 +39,9 @@ permalink: /memories/start/
     <p class="muted">앱을 설치한 뒤 "우리 반 찾기"에서 학교와 반을 고르고 "초대한 친구 코드"에 이 코드를 넣어 주세요.</p>
   </div>
   <a class="btn" id="open" href="#">앱에서 열기</a>
+  <p id="noapp" role="status" style="display:none; background:var(--bg); text-align:center; margin:0 4px 14px 0">앱이 없으면 아래에서 받아 주세요.</p>
   <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.futureh.memories">Google Play에서 받기</a>
-  <a class="btn secondary" href="https://apps.apple.com/kr/search?term=%ED%95%99%EA%B8%89%20%EC%B6%94%EC%96%B5">App Store에서 받기</a>
+  <a class="btn secondary" href="https://apps.apple.com/kr/app/id6845935653">App Store에서 받기</a>
   <div class="card">
     <p><strong>이렇게 열어요</strong></p>
     <ol>
@@ -68,6 +69,20 @@ permalink: /memories/start/
     }
     document.getElementById('code').textContent = code || '------';
     var open = document.getElementById('open');
+    // 앱이 없으면 눌러도 아무 일이 없어서, 잠시 뒤에도 이 페이지가 보이면 받는 곳을 알려 줘요.
+    var noapp = document.getElementById('noapp');
+    var timer;
+    open.addEventListener('click', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!document.hidden) noapp.style.display = 'block';
+      }, 1500);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) return;
+      clearTimeout(timer);
+      noapp.style.display = 'none';
+    });
     if (school) {
       var p = new URLSearchParams({ school: school });
       if (grade) p.set('grade', String(grade));

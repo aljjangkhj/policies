@@ -31,7 +31,7 @@ permalink: /memories/invite/
 <main>
   <div class="card">
     <h1>우리 반에 초대받았어요</h1>
-    <p>학생들이 선생님을 우리 반 공간에 초대했어요. 반 친구들과 함께 학교생활 추억을 남겨 주세요.</p>
+    <p>이얼리는 함께한 1년의 추억을 사진과 글로 남기는 우리 반 공간이에요. 친구도 선생님도 이 초대로 들어와요.</p>
   </div>
   <div class="card">
     <p class="muted">초대코드</p>
@@ -44,16 +44,24 @@ permalink: /memories/invite/
     <p class="muted">앱을 새로 설치했다면 초대코드를 넣는 화면의 "초대한 친구 코드"에 이 코드도 적어 주세요.</p>
   </div>
   <a class="btn" id="open" href="#">앱에서 열기</a>
+  <p id="noapp" role="status" style="display:none; background:var(--bg); text-align:center; margin:0 4px 14px 0">앱이 없으면 아래에서 받아 주세요.</p>
   <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.futureh.memories">Google Play에서 받기</a>
-  <a class="btn secondary" href="https://apps.apple.com/kr/search?term=%ED%95%99%EA%B8%89%20%EC%B6%94%EC%96%B5">App Store에서 받기</a>
+  <a class="btn secondary" href="https://apps.apple.com/kr/app/id6845935653">App Store에서 받기</a>
   <div class="card">
-    <p><strong>선생님은 이렇게 들어와요</strong></p>
+    <p><strong>이렇게 들어와요</strong></p>
     <ol>
-      <li>앱 설치 후 로그인·가입</li>
-      <li>초대코드 입력 → 역할(담임·부담임·교과) 고르기</li>
-      <li>재직증명서 올리기(검수 후 바로 파기)</li>
-      <li>반 학생들이 "우리 선생님이 맞아요"를 누르면 승인</li>
+      <li>앱 설치 후 로그인·가입(만 14세 이상)</li>
+      <li>이 페이지로 돌아와 "앱에서 열기"(또는 앱의 "초대코드로 들어가기"에 코드 넣기)</li>
+      <li>학교 반이면 학생·담임·부담임·교과 중에서 고르고 "이 반에 들어가기"</li>
     </ol>
+  </div>
+  <div class="card">
+    <p><strong>선생님은 승인이 필요해요</strong></p>
+    <ol>
+      <li>들어온 뒤 반 학생 3명의 확인 QR을 찍으면 승인</li>
+      <li>승인된 뒤 7일 안에 재직증명서 올리기(검수 후 바로 파기)</li>
+    </ol>
+    <p class="muted" style="margin-top:8px">7일 안에 올리지 않으면 반에서 내보내지고 다시 들어올 수 없어요.</p>
   </div>
   <p class="muted"><a href="/policies/memories/privacy/">개인정보처리방침</a></p>
 </main>
@@ -64,6 +72,20 @@ permalink: /memories/invite/
     if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) code = '';
     document.getElementById('code').textContent = code || '--------';
     var open = document.getElementById('open');
+    // 앱이 없으면 눌러도 아무 일이 없어서, 잠시 뒤에도 이 페이지가 보이면 받는 곳을 알려 줘요.
+    var noapp = document.getElementById('noapp');
+    var timer;
+    open.addEventListener('click', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!document.hidden) noapp.style.display = 'block';
+      }, 1500);
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) return;
+      clearTimeout(timer);
+      noapp.style.display = 'none';
+    });
     // 초대한 친구의 코드(ref)가 있으면 앱으로 같이 넘겨요.
     var ref = (new URLSearchParams(location.search).get('ref') || '').replace(/\s/g, '').toUpperCase();
     if (!/^[A-HJ-NP-Z2-9]{6}$/.test(ref)) ref = '';

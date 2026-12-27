@@ -17,6 +17,8 @@
   - `didFinishLaunching`에서 `GeneratedPluginRegistrant.register(with: self)`를 불러요.
   - Info.plist의 scene 설정을 지워요.
   - ⚠️ 이 방식은 iOS 27 SDK(Xcode 27)로 빌드하면 iOS 27 기기에서 켜자마자 꺼져요(애플이 UIScene 필수화, 라이더 가계부 2.0.0(1075) 심사 거절). 그래서 `codemagic.yaml`의 Xcode를 26.6으로 고정해 뒀어요. 애플이 27 SDK를 필수로 하기 전(보통 4월)에 UIScene으로 옮기고(플러그인 등록 시점·`application(_:open:)` 처리를 scene 쪽으로) TestFlight로 확인한 뒤 고정을 풀어요.
+  - firebase_messaging 17.2.0부터는 UIScene을 그대로 두고 쓰는 길이 있어요(패키지 README "iOS apps using UIScene"). `AppDelegate`의 `didFinishLaunching`에서 `super`를 부르기 전에 `FLTFirebaseMessagingPlugin.configureNotificationCenterDelegate()`를 불러요(`import firebase_messaging`). 이얼리가 이 방식이고, 실기기에서 꺼진 앱을 알림으로 여는 것은 아직 확인 전이에요(2026-12-27).
+- `firebase_core`·`firebase_messaging`·`firebase_crashlytics`는 늘 같이 올려요. 패키지마다 찾는 Firebase 아이폰 SDK 버전이 달라지면 안드로이드는 되는데 아이폰 빌드만 패키지 받기에서 멈춰요.
 - 알림 권한은 앱을 켜자마자 묻지 않아요. 로그인과 동의가 끝나고, 사용자가 알림을 켰을 때 물어요. 로컬 알림 초기화의 자동 권한 요청도 꺼요.
 - 앱 아이콘은 투명 부분 없이 꽉 찬 사각형으로 만들어요(투명한 곳은 검게 칠해져요).
 - Info.plist:
