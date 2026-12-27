@@ -31,7 +31,7 @@ permalink: /memories/child-safety/
 - 관련 법에 따라 경찰 등 관계 기관에 신고하고, 법에 따른 수사 요청에 협조합니다.
 
 ## 4. 앱에 둔 안전장치
-- 만 14세 이상만 가입할 수 있습니다. 다른 나라의 스토어 계정이면 그 나라의 법에 맞춰 더 높은 나이부터 가입할 수 있습니다.
+- 만 14세 이상만 가입할 수 있습니다. 일부 다른 나라의 스토어 계정이면 그 나라의 법에 맞춰 더 높은 나이부터 가입할 수 있습니다.
 - 1:1 대화는 같은 반 친구이거나 서로 팔로우한 사이만 할 수 있고, **같은 반의 선생님과 학생 사이, 선생님과 만 19세 미만 사이, 나이가 4년 이상 차이 나는 성인(만 19세 이상)과 만 19세 미만 사이에는 할 수 없습니다.** 1:1 대화로는 사진을 보낼 수 없습니다.
 - 학교 반의 사진첩·반 채팅은 그 반에 승인된 사람(재직 확인을 받고 반을 먼저 연 선생님 포함)만 볼 수 있습니다. 대학 강의실은 승인된 사람이 생기기 전까지 들어온 사람끼리 볼 수 있습니다. 전화번호·주소는 받지 않습니다.
 - 학교 반의 선생님은 재직증명서로 확인합니다. 학생들의 확인으로 먼저 들어온 선생님은 재직이 확인되기 전까지 학생 승인·실명 보기 같은 선생님 권한을 쓸 수 없습니다. 7일 안에 재직증명서를 내야 하며, 내지 않거나 확인받지 못하면 반에서 내보냅니다.
@@ -54,7 +54,7 @@ Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These 
 - **In-app reporting:** users can report photos, posts, comments, chat messages, direct messages, guestbook entries and other users inside the app, and can block other users.
 - **Our action:** we review child safety reports first. When we confirm CSAM or prohibited conduct, we remove or disable access to the content, suspend the account, and report to the police or other relevant authorities as required by applicable law.
 - **Non-consensual intimate images:** if you or someone acting for you reports one (including AI-generated ones), we remove it within 48 hours. This applies to people of any age.
-- **Safeguards:** users must be 14 or older, or older where the law of the user's app store country requires it. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, between a teacher and anyone under 19, or between an adult (19 or older) and a person under 19 whose ages are four or more years apart, and cannot contain photos.
+- **Safeguards:** users must be 14 or older, and older in some app store countries to follow local law. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, between a teacher and anyone under 19, or between an adult (19 or older) and a person under 19 whose ages are four or more years apart, and cannot contain photos.
 - **Child safety contact:** kimpresent54@gmail.com. Please do not attach suspected CSAM; tell us where you saw it instead.
 
 [← 이얼리 정책](../)
