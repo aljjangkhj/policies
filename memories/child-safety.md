@@ -5,7 +5,7 @@ permalink: /memories/child-safety/
 
 # 이얼리 아동 안전 표준
 
-시행일: 2027년 1월 5일
+시행일: 2026년 12월 28일
 
 모바일 앱 "이얼리 (Yearly)"(이하 "앱")는 **아동·청소년 성착취와 학대(CSAE)를 어떤 경우에도 허용하지 않습니다.** 이 문서는 퓨쳐에이치(이하 "운영자")가 앱에서 지키는 기준입니다. 사진, 글, 댓글, 반 채팅과 단체 채팅, 1:1 대화, 방명록, 닉네임, 방 꾸미기 등 앱의 모든 곳에 적용합니다.
 
@@ -47,7 +47,7 @@ permalink: /memories/child-safety/
 
 ## English summary
 
-**Yearly (이얼리) – Child Safety Standards.** Effective January 5, 2027.
+**Yearly (이얼리) – Child Safety Standards.** Effective December 28, 2026.
 
 Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These standards apply to all content and conduct in the app, including photos, posts, comments, class and group chat, direct messages, guestbooks and nicknames.
 
