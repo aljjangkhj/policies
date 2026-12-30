@@ -5,7 +5,7 @@ permalink: /memories/child-safety/
 
 # 이얼리 아동 안전 표준
 
-시행일: 2026년 12월 28일
+시행일: 2026년 12월 30일
 
 모바일 앱 "이얼리 (Yearly)"(이하 "앱")는 **아동·청소년 성착취와 학대(CSAE)를 어떤 경우에도 허용하지 않습니다.** 이 문서는 퓨쳐에이치(이하 "운영자")가 앱에서 지키는 기준입니다. 사진, 글, 댓글, 반 채팅과 단체 채팅, 1:1 대화, 방명록, 닉네임, 방 꾸미기 등 앱의 모든 곳에 적용합니다.
 
@@ -32,8 +32,8 @@ permalink: /memories/child-safety/
 
 ## 4. 앱에 둔 안전장치
 - 만 14세 이상만 가입할 수 있습니다. 일부 다른 나라의 스토어 계정이면 그 나라의 법에 맞춰 더 높은 나이부터 가입할 수 있습니다.
-- 1:1 대화는 같은 반 친구이거나 서로 팔로우한 사이만 할 수 있고, **같은 반의 선생님과 학생 사이, 선생님과 만 19세 미만 사이, 나이가 4년 이상 차이 나는 성인(만 19세 이상)과 만 19세 미만 사이에는 할 수 없습니다.** 1:1 대화로는 사진을 보낼 수 없습니다.
-- 단체(모임 공간, 지금은 준비 중)는 가입할 때 적은 생년월일로 만 19세 이상인 회원만 만들고 들어갈 수 있으며, 만 19세 미만에게는 보이지 않습니다. 멤버가 만 19세 미만으로 보이면 신고할 수 있고, 운영자가 확인하면 모든 단체에서 내보내고 다시 들어오지 못하게 합니다.
+- 1:1 대화는 같은 반 친구이거나 서로 팔로우한 사이만 할 수 있고, **같은 반의 선생님과 학생 사이, 선생님과 만 19세 미만 사이, 나이가 4년 이상 차이 나는 성인(만 19세 이상)과 만 19세 미만 사이에는 할 수 없습니다.** 1:1 대화에서 사진은 만 19세 이상과 만 19세 미만 사이이면 같은 반일 때만 주고받을 수 있습니다.
+- 단체(모임 공간, 지금은 시험 운영 중)는 가입할 때 적은 생년월일로 만 19세 이상인 회원만 만들고 들어갈 수 있으며, 만 19세 미만에게는 보이지 않습니다. 멤버가 만 19세 미만으로 보이면 신고할 수 있고, 운영자가 확인하면 모든 단체에서 내보내고 다시 들어오지 못하게 합니다.
 - 학교 반의 사진첩·반 채팅은 그 반에 승인된 사람(재직 확인을 받고 반을 먼저 연 선생님 포함)만 볼 수 있습니다. 대학 강의실은 승인된 사람이 생기기 전까지 들어온 사람끼리 볼 수 있습니다. 전화번호·주소는 받지 않습니다.
 - 학교 반의 선생님은 재직증명서로 확인합니다. 학생들의 확인으로 먼저 들어온 선생님은 재직이 확인되기 전까지 학생 승인·실명 보기 같은 선생님 권한을 쓸 수 없습니다. 7일 안에 재직증명서를 내야 하며, 내지 않거나 확인받지 못하면 반에서 내보냅니다.
 
@@ -47,7 +47,7 @@ permalink: /memories/child-safety/
 
 ## English summary
 
-**Yearly (이얼리) – Child Safety Standards.** Effective December 28, 2026.
+**Yearly (이얼리) – Child Safety Standards.** Effective December 30, 2026.
 
 Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These standards apply to all content and conduct in the app, including photos, posts, comments, class and group chat, direct messages, guestbooks and nicknames.
 
@@ -55,7 +55,7 @@ Yearly has zero tolerance for child sexual abuse and exploitation (CSAE). These 
 - **In-app reporting:** users can report photos, posts, comments, class notices, class polls, chat messages, direct messages, guestbook entries, rolling papers, classrooms they visit, groups and anything posted in them, and other users inside the app, and can block other users.
 - **Our action:** we review child safety reports first. When we confirm CSAM or prohibited conduct, we remove or disable access to the content, suspend the account, and report to the police or other relevant authorities as required by applicable law.
 - **Non-consensual intimate images:** if you or someone acting for you reports one (including AI-generated ones), we remove it within 48 hours. This applies to people of any age.
-- **Safeguards:** users must be 14 or older, and older in some app store countries to follow local law. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, between a teacher and anyone under 19, or between an adult (19 or older) and a person under 19 whose ages are four or more years apart, and cannot contain photos. Groups (social spaces outside school, not yet available in the app) are open only to users who are 19 or older according to the date of birth they entered at sign-up, and are not visible to younger users; members can report anyone who appears to be underage.
+- **Safeguards:** users must be 14 or older, and older in some app store countries to follow local law. Direct messages are limited to classmates or mutual followers, are not allowed between a teacher and a student in the same class, between a teacher and anyone under 19, or between an adult (19 or older) and a person under 19 whose ages are four or more years apart. Between an adult and a person under 19, photos can be sent in direct messages only while they are members of the same class. Groups (social spaces outside school, currently in testing) are open only to users who are 19 or older according to the date of birth they entered at sign-up, and are not visible to younger users; members can report anyone who appears to be underage.
 - **Child safety contact:** kimpresent54@gmail.com. Please do not attach suspected CSAM; tell us where you saw it instead.
 
 [← 이얼리 정책](../)
