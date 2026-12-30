@@ -10,35 +10,54 @@ permalink: /memories/team/
 <meta name="robots" content="noindex">
 <title>단체 초대장</title>
 <link rel="stylesheet" href="/policies/memories/assets/app.css">
+<style>
+  /* 한국어(.ko)와 영어(.en) 글을 함께 두고 <html lang>에 맞는 쪽만 보여요. 스크립트가 꺼져 있으면 한국어예요. */
+  html[lang="ko"] .en, html[lang="en"] .ko { display:none; }
+</style>
+<script>
+  // 우리나라(시간대로 봐요)에서는 늘 한국어, 다른 나라에서는 휴대폰에 정해 둔 언어 가운데 먼저 나오는 한국어나 영어예요. 둘 다 없으면 영어예요(앱과 같은 규칙).
+  (function () {
+    if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul') return;
+    var langs = (navigator.languages || []).length ? navigator.languages : [navigator.language || 'ko'];
+    var lang = 'en';
+    for (var i = 0; i < langs.length; i++) {
+      var code = langs[i].toLowerCase().split('-')[0];
+      if (code === 'ko' || code === 'en') { lang = code; break; }
+    }
+    if (lang === 'ko') return;
+    document.documentElement.lang = 'en';
+    document.title = 'Group invitation';
+  })();
+</script>
 </head>
 <body>
 <main>
   <div class="card">
-    <h1>단체에 초대받았어요</h1>
-    <p>이얼리는 함께하는 사람들과 한 해의 추억을 사진과 글로 남기는 공간이에요. 이 초대코드로 단체에 들어올 수 있어요.</p>
+    <h1><span class="ko">단체에 초대받았어요</span><span class="en">You’re invited to a group</span></h1>
+    <p><span class="ko">이얼리는 함께하는 사람들과 한 해의 추억을 사진과 글로 남기는 공간이에요. 이 초대코드로 단체에 들어올 수 있어요.</span><span class="en">Yearly is a space for keeping a year of memories in photos and words with the people you share it with. You can join the group with this invite code.</span></p>
   </div>
   <div class="card">
-    <p class="muted">초대코드</p>
+    <p class="muted"><span class="ko">초대코드</span><span class="en">Invite code</span></p>
     <div class="code" id="code">---------</div>
-    <p class="muted">앱의 단체 화면에서 "초대코드로 들어가기"에 이 코드를 넣어도 들어올 수 있어요.</p>
+    <p class="muted"><span class="ko">앱의 단체 화면에서 "초대코드로 들어가기"에 이 코드를 넣어도 들어올 수 있어요.</span><span class="en">You can also join by entering this code under “Join with invite code” on the group screen in the app.</span></p>
   </div>
-  <a class="btn" id="open" href="#">앱에서 열기</a>
-  <p id="noapp" role="status" style="display:none; background:var(--bg); text-align:center; margin:0 4px 14px 0">앱이 없으면 아래에서 받아 주세요.</p>
+  <a class="btn" id="open" href="#"><span class="ko">앱에서 열기</span><span class="en">Open in the app</span></a>
+  <p id="noapp" role="status" style="display:none; background:var(--bg); text-align:center; margin:0 4px 14px 0"><span class="ko">앱이 없으면 아래에서 받아 주세요.</span><span class="en">If you don’t have the app, get it below.</span></p>
   <!-- 출시 전이라 시험판 링크예요. 정식 출시하면 되돌려요:
        https://play.google.com/store/apps/details?id=com.futureh.memories "Google Play에서 받기"
        https://apps.apple.com/kr/app/id6845935653 "App Store에서 받기" -->
-  <a class="btn secondary" href="https://play.google.com/apps/testing/com.futureh.memories">안드로이드에서 받기(Google Play)</a>
-  <a class="btn secondary" href="https://testflight.apple.com/join/BYdzWTx5">아이폰에서 받기(TestFlight)</a>
+  <a class="btn secondary" href="https://play.google.com/apps/testing/com.futureh.memories"><span class="ko">안드로이드에서 받기(Google Play)</span><span class="en">Get it on Android (Google Play)</span></a>
+  <a class="btn secondary" href="https://testflight.apple.com/join/BYdzWTx5"><span class="ko">아이폰에서 받기(TestFlight)</span><span class="en">Get it on iPhone (TestFlight)</span></a>
   <div class="card">
-    <p><strong>이렇게 들어와요</strong></p>
+    <p><strong><span class="ko">이렇게 들어와요</span><span class="en">How to join</span></strong></p>
     <ol>
-      <li>앱 설치 후 로그인·가입</li>
-      <li>이 페이지로 돌아와 "앱에서 열기"</li>
-      <li>단체 이름을 확인하고 "들어가기"</li>
+      <li><span class="ko">앱 설치 후 로그인·가입</span><span class="en">Install the app, then log in or sign up</span></li>
+      <li><span class="ko">이 페이지로 돌아와 "앱에서 열기"</span><span class="en">Come back to this page and tap “Open in the app”</span></li>
+      <li><span class="ko">단체 이름을 확인하고 "들어가기"</span><span class="en">Check the group name and tap “Join”</span></li>
     </ol>
-    <p class="muted" style="margin-top:8px">단체는 만 19세 이상만 들어올 수 있어요. 앱에서 단체 화면이 안 열리면 앱을 최신 버전으로 업데이트해 주세요.</p>
+    <p class="muted" style="margin-top:8px"><span class="ko">단체는 만 19세 이상만 들어올 수 있어요. 앱에서 단체 화면이 안 열리면 앱을 최신 버전으로 업데이트해 주세요.</span><span class="en">Only people 19 or older can join groups. If the group screen doesn’t open in the app, please update the app to the latest version.</span></p>
   </div>
-  <p class="muted"><a href="/policies/memories/privacy/">개인정보처리방침</a></p>
+  <p class="muted"><a class="ko" href="/policies/memories/privacy/">개인정보처리방침</a><a class="en" href="/policies/memories/en/privacy/">Privacy Policy</a></p>
 </main>
 <script>
   (function () {

@@ -9,6 +9,8 @@ permalink: /memories/
 - [{{ site.data.doc_names[d] }}]({{ d }}/)
 {%- endfor %}
 
+[English](en/)
+
 ## 운영자
 
 이얼리는 **퓨쳐에이치**가 만들고 운영하는 앱이에요.
