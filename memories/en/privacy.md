@@ -8,7 +8,7 @@ lang: en
 
 This is an English translation. If it differs from the [Korean version](/policies/memories/privacy/), the Korean version applies, except where the law of your country does not allow this.
 
-Effective date: January 9, 2027
+Effective date: December 30, 2026
 
 FutureH (퓨쳐에이치) ("we," "us," or "our") complies with the Personal Information Protection Act of the Republic of Korea and handles the personal information of users ("you") of the mobile app "Yearly" (the "app") as described below. The app is a community for keeping the memories of a year spent together, and we collect only the information that is strictly necessary. We do not collect your phone number, address, or gender.
 
@@ -234,11 +234,10 @@ You can also contact the organizations below for advice about an infringement of
 ## 12. Changes to this policy
 If we change this policy, we announce it in the app starting 7 days before it takes effect (30 days before if the change is unfavorable to users), and we make the previous policies available as well.
 
-- [Policy effective from December 30, 2026 (in Korean)](/policies/memories/privacy/2026-12-30/)
 - [Policy effective from December 28, 2026 (in Korean)](/policies/memories/privacy/2026-12-28/)
 - [Policy effective from December 27, 2026 (in Korean)](/policies/memories/privacy/2026-12-27/)
 
 ## Addendum
-This policy takes effect on January 9, 2027.
+This policy takes effect on December 30, 2026.
 
 [← Yearly policies](../)
