@@ -72,6 +72,3 @@ permalink: /delivery-ledger/privacy/
 ## 9. 개인정보 보호책임자
 - 책임자: 라이더 가계부 운영자
 - 이메일: kimpresent54@gmail.com
-
-## 10. 변경
-이 방침을 바꾸면 시행 7일 전부터 앱에 알립니다.
